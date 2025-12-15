@@ -1,35 +1,46 @@
+import { AntDesign, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import React from 'react';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function RootLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
+    <Tabs screenOptions={{headerShown:false, tabBarShowLabel:false}}>
+        
+        {/* Screen 1: Icon is defined here */}
+        <Tabs.Screen 
+            name='homescreen' // Trailing space removed
+            options={{
+                title:"Home", 
+                tabBarIcon:({color,size})=> (
+                    <MaterialIcons name='edit-note' color={color} size={size}/>
+                ), 
+            }} 
+        />
+        
+        {/* Screen 2: Icon needs to be defined here */}
+        <Tabs.Screen 
+            name='practice' // Trailing space removed
+            options={{
+                title:"Try",
+                // ADD THIS SECTION to define the icon for the 'practice' screen
+                tabBarIcon:({color,size})=> (
+                    <AntDesign name='code' color={color} size={size}/> 
+                    
+                ),
+            }}
+        />
+
+         <Tabs.Screen 
+            name='Weather' // Trailing space removed
+            options={{
+                title:"Try",
+                // ADD THIS SECTION to define the icon for the 'practice' screen
+                tabBarIcon:({color,size})=> (
+                    <MaterialCommunityIcons name='weather-cloudy' color={color} size={size}/> 
+                    
+                ),
+            }}
+        />
+
     </Tabs>
   );
 }
